@@ -1,0 +1,16 @@
+<h2>Editar Cliente</h2>
+<form (ngSubmit)="guardar()">
+    <label>Nombre</label>
+    <input [(ngModel)]="data.nombres" name="nombres" />
+
+    <label>Identificación</label>
+    <input [(ngModel)]="data.identificacion" name="identificacion" />
+
+    <label>Teléfono</label>
+    <input [(ngModel)]="data.telefono" name="telefono" />
+
+    <div style="margin-top: 20px;">
+        <button type="submit">Guardar</button>
+        <button type="button" (click)="cerrar()">Cancelar</button>
+    </div>
+</form>

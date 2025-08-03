@@ -1,0 +1,32 @@
+<div class="clientes-header">
+    <h1>Clientes</h1>
+    <button class="btn-nuevo">Nuevo</button>
+</div>
+
+<input type="text" placeholder="Buscar" class="input-buscar" />
+
+<table class="clientes-table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Identificación</th>
+            <th>Edad</th>
+            <th>Genero</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let cliente of clientes">
+            <td>{{ cliente.nombres }}</td>
+            <td>{{ cliente.identificacion }}</td>
+            <td>{{ cliente.edad }}</td>
+            <td>{{ cliente.genero?.descripcion || 'N/A' }}</td>
+            <td>{{ cliente.estado?.descripcion || 'N/A' }}</td>
+            <td>
+                <button (click)="abrirEditarModal(cliente)">Editar</button>
+                <button (click)="eliminarCliente(cliente)">Eliminar</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
